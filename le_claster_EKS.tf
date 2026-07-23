@@ -13,9 +13,10 @@ resource "aws_eks_cluster" "infoline_cluster" {
   }
 
   tags = {
-    Name = var.nom_du_cluster
+    Name                                 = var.nom_du_cluster
+    "alpha.eksctl.io/cluster-oidc-enabled" = "true" # ajouté par `eksctl utils associate-iam-oidc-provider`
   }
-  
+
 }
 
 resource "aws_eks_node_group" "infoline_nodes" {
